@@ -1,0 +1,50 @@
+{
+  "version": "v1",
+  "description": "Original dataset only",
+  "n_train_posts": 2617,
+  "train_sources": {
+    "original": 2617
+  },
+  "threshold": 0.5,
+  "labels": [
+    "c#",
+    "php",
+    "java",
+    "javascript",
+    "iphone",
+    "python",
+    ".net",
+    "asp.net",
+    "jquery",
+    "c++",
+    "html",
+    "mysql",
+    "sql",
+    "objective-c",
+    "asp.net-mvc",
+    "c",
+    "ruby-on-rails",
+    "css",
+    "android",
+    "sql-server"
+  ],
+  "metrics": {
+    "original_test": {
+      "n_test_posts": 655,
+      "f1_micro": 0.5954,
+      "f1_macro": 0.5715,
+      "precision_micro": 0.6079,
+      "recall_micro": 0.5834
+    },
+    "extra_test": {
+      "n_test_posts": 3000,
+      "f1_micro": 0.479,
+      "f1_macro": 0.4661,
+      "precision_micro": 0.5091,
+      "recall_micro": 0.4522
+    }
+  },
+  "trained_at": "2026-12-14T13:57:02+00:00",
+  "sklearn": "1.9.1",
+  "python": "3.13.14"
+}

@@ -1,0 +1,9 @@
+# API (what Render installs for the API service). Pinned: the model files are pickles
+# and must be loaded with the same scikit-learn version that trained them.
+fastapi==0.129.0
+uvicorn==0.47.0
+pydantic==2.14.1
+scikit-learn==1.9.1
+scipy==1.18.1
+numpy==2.5.1
+joblib==1.6.0

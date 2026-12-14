@@ -1,0 +1,27 @@
+# Render Blueprint: New + > Blueprint > pick this repo. Creates both services.
+services:
+  - type: web
+    name: tagger-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn tagger.api:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+
+  - type: web
+    name: tagger-app
+    runtime: python
+    plan: free
+    buildCommand: pip install -r app/requirements.txt
+    startCommand: streamlit run app/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.13.5
+      - key: API_URL
+        fromService:
+          type: web
+          name: tagger-api
+          property: hostport

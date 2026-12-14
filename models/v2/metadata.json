@@ -1,0 +1,51 @@
+{
+  "version": "v2",
+  "description": "Original dataset + posts fetched from the StackOverflow API",
+  "n_train_posts": 14617,
+  "train_sources": {
+    "original": 2617,
+    "extra": 12000
+  },
+  "threshold": 0.6,
+  "labels": [
+    "c#",
+    "php",
+    "java",
+    "javascript",
+    "iphone",
+    "python",
+    ".net",
+    "asp.net",
+    "jquery",
+    "c++",
+    "html",
+    "mysql",
+    "sql",
+    "objective-c",
+    "asp.net-mvc",
+    "c",
+    "ruby-on-rails",
+    "css",
+    "android",
+    "sql-server"
+  ],
+  "metrics": {
+    "original_test": {
+      "n_test_posts": 655,
+      "f1_micro": 0.6142,
+      "f1_macro": 0.5877,
+      "precision_micro": 0.6157,
+      "recall_micro": 0.6127
+    },
+    "extra_test": {
+      "n_test_posts": 3000,
+      "f1_micro": 0.6257,
+      "f1_macro": 0.5832,
+      "precision_micro": 0.6323,
+      "recall_micro": 0.6192
+    }
+  },
+  "trained_at": "2026-12-14T13:57:35+00:00",
+  "sklearn": "1.9.1",
+  "python": "3.13.14"
+}

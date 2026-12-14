@@ -1,0 +1,4 @@
+# Streamlit front-end only (what Render installs for the app service)
+streamlit==1.68.0
+requests==2.34.2
+pandas==3.0.3
