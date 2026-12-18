@@ -1,21 +1,0 @@
-device: cpu
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  26%|##6       | 52/199 [00:00<00:00, 513.09it/s]Loading weights:  52%|#####2    | 104/199 [00:00<00:00, 455.83it/s]Loading weights:  75%|#######5  | 150/199 [00:00<00:00, 360.07it/s]Loading weights: 100%|##########| 199/199 [00:00<00:00, 439.40it/s]
-[transformers] [1mBertForSequenceClassification LOAD REPORT[0m from: bert-base-uncased
-Key                                        | Status     | 
--------------------------------------------+------------+-
-cls.predictions.transform.dense.weight     | UNEXPECTED | 
-cls.seq_relationship.bias                  | UNEXPECTED | 
-cls.seq_relationship.weight                | UNEXPECTED | 
-cls.predictions.transform.LayerNorm.weight | UNEXPECTED | 
-cls.predictions.transform.dense.bias       | UNEXPECTED | 
-cls.predictions.transform.LayerNorm.bias   | UNEXPECTED | 
-cls.predictions.bias                       | UNEXPECTED | 
-classifier.bias                            | MISSING    | 
-classifier.weight                          | MISSING    | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-- MISSING:	those params were newly initialized because missing from the checkpoint. Consider training on your downstream task.
-epoch 1 loss 0.3143 F1 micro 0.137
-epoch 2 loss 0.2235 F1 micro 0.295
-epoch 3 loss 0.1989 F1 micro 0.473

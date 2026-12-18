@@ -32,7 +32,8 @@ app/streamlit_app.py Streamlit UI (calls the API)
 data/                v1_stackoverflow_posts.csv, v2_extra_posts.csv
 models/v1, models/v2 model.joblib + metadata.json (size, metrics, threshold)
 scripts/smoke_check.py   checks a running API / Streamlit app (local or Render)
-tests/               pytest
+tests/               pytest (unit/, integration/, system/)
+docs/TEST_PLAN.md    test strategy + manual UAT checklist
 render.yaml          Render deployment (API + Streamlit)
 legacy/              the original BERT / sentence-transformer experiments (not used)
 ```
@@ -50,8 +51,18 @@ streamlit run app/streamlit_app.py            # http://localhost:8501
 
 # 3. Check both
 python scripts/smoke_check.py --api http://localhost:8000 --app http://localhost:8501
-pytest
 ```
+
+## Tests
+
+```bash
+pytest                    # everything (unit + integration + system), ~15 s
+pytest tests/unit         # white box: model, data, saved model files
+pytest tests/integration  # API endpoints + Streamlit UI against the API
+pytest -m system          # end-to-end: starts real uvicorn + streamlit
+```
+
+See [docs/TEST_PLAN.md](docs/TEST_PLAN.md) for the test levels, what is automated vs. manual, and the UAT checklist.
 
 ## Retrain / get more data
 
